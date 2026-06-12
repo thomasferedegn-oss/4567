@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 9 Mathematics Comprehensive Assessment</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Main Navigation Bar -->
+  <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="bg-indigo-600 p-2 rounded-lg">
+          <i class="fa-solid fa-calculator text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">Grade 9 Mathematics</h1>
+          <p class="text-xs text-indigo-200">Comprehensive Assessment (Units 5 - 8)</p>
+        </div>
+      </div>
+      
+      <!-- Narrator Quick Controls -->
+      <div id="narratorControls" class="hidden sm:flex items-center space-x-3 bg-indigo-950 px-3 py-1.5 rounded-full border border-indigo-700 text-xs">
+        <span class="text-indigo-300"><i class="fa-solid fa-circle-play text-emerald-400 mr-1"></i> Narrator:</span>
+        <button onclick="toggleSpeech()" id="btnVoiceToggle" class="hover:text-emerald-400 focus:outline-none transition">
+          <i class="fa-solid fa-volume-high text-sm"></i>
+        </button>
+        <span class="text-indigo-400 font-mono" id="voiceNameDisplay">British Accent</span>
+        <button onclick="stopSpeech()" class="hover:text-red-400 text-indigo-300 focus:outline-none transition" title="Stop Narration">
+          <i class="fa-solid fa-stop-circle"></i>
+        </button>
+      </div>
+
+      <!-- Timer Placeholder exact style requested -->
+      <div class="flex items-center space-x-2">
+        <div id="timer" class="bg-slate-900 border border-red-500/30 rounded-lg shadow-inner font-mono text-sm tracking-widest px-3 py-1.5" style="text-align: right; font-weight: bold; color: #e74c3c; padding: 10px;">
+          Time: 60m 00s
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col">
+    
+    <!-- Student Registration Portal (Screen 1) -->
+    <div id="registrationScreen" class="max-w-xl mx-auto my-auto w-full bg-white rounded-2xl shadow-xl p-8 border border-slate-100 transform transition-all duration-300">
+      <div class="text-center mb-6">
+        <div class="inline-flex bg-indigo-50 text-indigo-700 p-4 rounded-full mb-3">
+          <i class="fa-solid fa-graduation-cap text-4xl"></i>
+        </div>
+        <h2 class="text-2xl font-black text-slate-800">Student Examination Portal</h2>
+        <p class="text-slate-500 mt-1">Please enter your credentials to unlock and begin the comprehensive mathematics assessment.</p>
+      </div>
+
+      <form id="registrationForm" onsubmit="startAssessment(event)" class="space-y-4">
+        <div>
+          <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1">Full Name</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <input type="text" id="studentName" required 
+              class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white outline-none transition" 
+              placeholder="e.g., Abebe Kebede">
+          </div>
+        </div>
+
+        <div>
+          <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1">Student ID Number</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+              <i class="fa-solid fa-id-card"></i>
+            </span>
+            <input type="text" id="studentId" required 
+              class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white outline-none transition" 
+              placeholder="e.g., G9-MATH-2026">
+          </div>
+        </div>
+
+        <!-- System Instructions -->
+        <div class="bg-indigo-50/50 rounded-xl p-4 border border-indigo-100 text-xs text-indigo-900 space-y-2">
+          <h3 class="font-bold flex items-center text-indigo-800">
+            <i class="fa-solid fa-circle-info mr-1.5 text-sm"></i> Assessment Directives
+          </h3>
+          <ul class="list-disc pl-4 space-y-1 text-slate-600">
+            <li>40 comprehensive items (Matching, True/False, Fill in the Blanks, and MCQs).</li>
+            <li>60-minute countdown active upon click.</li>
+            <li>Instant audio readout narrator with dynamic voice assistant.</li>
+            <li>Instant performance feedback and grade reporting directly to the teacher via email.</li>
+          </ul>
+        </div>
+
+        <button type="submit" 
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-indigo-600/20 transform hover:-translate-y-0.5 active:translate-y-0 transition flex justify-center items-center space-x-2">
+          <span>Begin Assessment</span>
+          <i class="fa-solid fa-chevron-right text-sm"></i>
+        </button>
+      </form>
+
+      <!-- Simulated Historical Admin Dashboard Toggle -->
+      <div class="mt-6 border-t border-slate-100 pt-4 flex justify-between items-center text-xs text-slate-400">
+        <span>Administration Only</span>
+        <button onclick="toggleTeacherDashboard()" class="text-indigo-600 hover:underline font-semibold flex items-center space-x-1">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>View Class Results</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Assessment Interface (Screen 2) - Hidden initially -->
+    <div id="assessmentScreen" class="hidden flex-grow flex flex-col lg:flex-row gap-6">
+      
+      <!-- Left Column: Navigation Sidebar & Statistics -->
+      <aside class="w-full lg:w-80 flex flex-col gap-4 shrink-0">
+        <!-- Student Identity Badge -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold text-lg" id="avatarBadge">
+              AK
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800" id="badgeStudentName">Loading Student...</h4>
+              <p class="text-xs text-slate-400 flex items-center">
+                <i class="fa-solid fa-id-card-clip mr-1"></i> <span id="badgeStudentId">ID: Loading</span>
+              </p>
+            </div>
+          </div>
+          
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-center">
+            <div class="bg-slate-50 p-2 rounded-lg">
+              <span class="block text-xs text-slate-400">Answered</span>
+              <span class="text-sm font-bold text-slate-700" id="statAnswered">0/40</span>
+            </div>
+            <div class="bg-slate-50 p-2 rounded-lg">
+              <span class="block text-xs text-slate-400">Remaining</span>
+              <span class="text-sm font-bold text-slate-700" id="statRemaining">40</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Assistant/Narrator Widget -->
+        <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl shadow-md p-4 border border-indigo-950">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs uppercase tracking-wider text-indigo-300 font-bold">Audio Assistant</span>
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+          </div>
+          <p class="text-xs text-indigo-100 mb-3">Enable British accent narrator voice guidance to read the questions and correct answers.</p>
+          <div class="space-y-2">
+            <button onclick="readCurrentQuestion()" class="w-full bg-indigo-700 hover:bg-indigo-600 active:bg-indigo-800 text-white text-xs font-semibold py-2 px-3 rounded-lg flex items-center justify-center space-x-2 transition">
+              <i class="fa-solid fa-volume-high"></i>
+              <span>Narrate Current Question</span>
+            </button>
+            <div class="flex items-center justify-between text-[10px] text-indigo-300">
+              <label class="flex items-center space-x-1 cursor-pointer">
+                <input type="checkbox" id="autoNarrate" class="rounded border-indigo-700 text-indigo-600 focus:ring-0 focus:ring-offset-0 bg-indigo-950" checked>
+                <span>Auto-read questions</span>
+              </label>
+              <button onclick="testBritishVoice()" class="hover:underline">Test Accent Voice</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Map / Grid Navigator -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 flex-grow flex flex-col">
+          <div class="flex justify-between items-center mb-3">
+            <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider">Question Map</h4>
+            <span class="text-[10px] bg-slate-100 text-slate-500 py-0.5 px-1.5 rounded" id="progressPct">0% done</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5 overflow-y-auto max-h-[220px] lg:max-h-none pr-1" id="questionGrid">
+            <!-- Grid generated by JS -->
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-[10px] text-slate-500 justify-between">
+            <span class="flex items-center"><span class="w-2.5 h-2.5 bg-slate-100 border border-slate-300 rounded mr-1"></span> Unvisited</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 bg-indigo-600 rounded mr-1"></span> Current</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 bg-emerald-500 rounded mr-1"></span> Correct</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 bg-rose-500 rounded mr-1"></span> Incorrect</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Column: Primary Question Workstation -->
+      <section class="flex-grow bg-white rounded-2xl shadow-sm border border-slate-100 p-5 md:p-8 flex flex-col min-h-[500px]">
+        
+        <!-- Part Header -->
+        <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <span class="text-xs uppercase font-extrabold tracking-widest text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full" id="questionPart">PART IV: MULTIPLE CHOICE</span>
+            <h3 class="text-slate-500 text-xs mt-1 font-medium" id="questionUnit">Unit Reference: Trigonometry</h3>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-slate-400">Progress</span>
+            <div class="text-xl font-black text-slate-800" id="questionCounter">Q 20 <span class="text-slate-300 text-sm">/ 40</span></div>
+          </div>
+        </div>
+
+        <!-- Question Body Box -->
+        <div class="flex-grow flex flex-col">
+          <div class="bg-slate-50 rounded-xl p-5 border border-slate-100 mb-6 relative">
+            <span class="absolute top-2 right-2 text-slate-200 font-bold text-4xl select-none" id="watermarkNum">Q20</span>
+            <p class="text-base md:text-lg text-slate-800 font-semibold leading-relaxed" id="questionText">
+              Loading active math assessment item...
+            </p>
+          </div>
+
+          <!-- Answers and Interactive Controls -->
+          <div class="mb-6 flex-grow">
+            <!-- Dynamic Choice Area -->
+            <div id="answersContainer" class="space-y-2.5">
+              <!-- Choices/Forms loaded via JS -->
+            </div>
+          </div>
+
+          <!-- Instant Interactive Feedback Card -->
+          <div id="feedbackCard" class="hidden mb-6 rounded-xl border p-4 animate-fade-in transition duration-300">
+            <div class="flex items-start space-x-3">
+              <div id="feedbackIcon" class="p-2 rounded-lg text-white">
+                <!-- Icon via JS -->
+              </div>
+              <div class="flex-grow">
+                <h4 id="feedbackTitle" class="font-bold text-sm">Assessment Feedback</h4>
+                
+                <!-- English Explanation -->
+                <div class="mt-2 text-xs leading-relaxed text-slate-700">
+                  <p class="font-semibold text-slate-800 mb-0.5">English Explanation:</p>
+                  <p id="explanationEn">Explanation goes here...</p>
+                </div>
+
+                <!-- Amharic Explanation -->
+                <div class="mt-3 pt-2 border-t border-slate-100 text-xs leading-relaxed text-slate-700">
+                  <p class="font-semibold text-indigo-900 mb-0.5">የአማርኛ ማብራሪያ (Amharic Explanation):</p>
+                  <p id="explanationAm">የማብራሪያ ጽሑፍ እዚህ ጋር ይቀርባል...</p>
+                </div>
+              </div>
+              <button onclick="readExplanation()" class="text-indigo-600 hover:text-indigo-800 p-1" title="Read explanation out loud">
+                <i class="fa-solid fa-volume-high text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Control Buttons footer -->
+        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+          <button id="btnPrev" onclick="navigatePrev()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-5 rounded-lg flex items-center space-x-2 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </button>
+
+          <div class="flex items-center space-x-2">
+            <button id="btnSkip" onclick="navigateNext(true)" class="text-slate-400 hover:text-slate-600 hover:bg-slate-50 font-semibold py-2.5 px-4 rounded-lg transition">
+              Skip
+            </button>
+            
+            <button id="btnNext" onclick="navigateNext()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-6 rounded-lg flex items-center space-x-2 transition">
+              <span>Next</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <button id="btnSubmitExam" onclick="confirmEndExam()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 px-7 rounded-lg shadow-lg shadow-emerald-600/20 flex items-center space-x-2 transition">
+              <span>Submit Assessment</span>
+              <i class="fa-solid fa-circle-check"></i>
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- Results and Final Reports (Screen 3) - Hidden initially -->
+    <div id="resultsScreen" class="hidden max-w-4xl mx-auto w-full bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100">
+      <div class="text-center mb-8 border-b border-slate-100 pb-6">
+        <div class="inline-flex bg-emerald-50 text-emerald-600 p-4 rounded-full mb-3">
+          <i class="fa-solid fa-trophy text-4xl"></i>
+        </div>
+        <h2 class="text-2xl font-black text-slate-800">Assessment Complete!</h2>
+        <p class="text-slate-500 mt-1">Excellent effort. Review your scores and diagnostics below.</p>
+      </div>
+
+      <!-- Diagnostic Stats Panel -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl text-center">
+          <span class="block text-xs font-bold text-indigo-400 uppercase tracking-widest mb-1">Final Score</span>
+          <span class="text-3xl font-black text-indigo-900" id="resScore">0/40</span>
+          <span class="block text-xs text-indigo-500 mt-1" id="resPct">0%</span>
+        </div>
+        
+        <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl text-center">
+          <span class="block text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1">Accuracy</span>
+          <span class="text-3xl font-black text-emerald-900" id="resAccuracy">0%</span>
+          <span class="block text-xs text-emerald-500 mt-1">On answered items</span>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-100 p-4 rounded-xl text-center">
+          <span class="block text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Time Expended</span>
+          <span class="text-3xl font-black text-amber-900" id="resTime">0m 0s</span>
+          <span class="block text-xs text-amber-500 mt-1">Out of 60m</span>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-100 p-4 rounded-xl text-center">
+          <span class="block text-xs font-bold text-sky-400 uppercase tracking-widest mb-1">Grade Status</span>
+          <span class="text-3xl font-black text-sky-900" id="resStatus">Pass</span>
+          <span class="block text-xs text-sky-500 mt-1" id="resGradeLetter">A+</span>
+        </div>
+      </div>
+
+      <!-- Call to Action: Email Score & Return Home -->
+      <div class="bg-slate-50 rounded-xl p-5 border border-slate-100 mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          <h4 class="font-bold text-slate-800 text-sm">Send Score to Instructor via Email</h4>
+          <p class="text-xs text-slate-500 mt-0.5">Examinees must send their certified assessment record to <strong>mesayferedegn2@gmail.com</strong>.</p>
+        </div>
+        <button onclick="sendReportEmail()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-6 rounded-lg shadow shadow-indigo-600/10 flex items-center space-x-2 transition">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Email Score Now</span>
+        </button>
+      </div>
+
+      <!-- Action Footer for Results -->
+      <div class="flex justify-between items-center border-t border-slate-100 pt-6">
+        <button onclick="location.reload()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2 px-5 rounded-lg transition">
+          Take Quiz Again
+        </button>
+        <button onclick="toggleTeacherDashboard()" class="text-indigo-600 hover:underline font-bold text-xs flex items-center space-x-1">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>View Student Log (Teacher Dashboard)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Teacher Dashboard Dialog (Screen 4) - Hidden initially -->
+    <div id="teacherDashboard" class="hidden max-w-4xl mx-auto w-full bg-white rounded-2xl shadow-xl p-6 border border-slate-100">
+      <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-users-viewfinder text-indigo-600 text-xl"></i>
+          <h3 class="text-xl font-bold text-slate-800">Teacher Diagnostics Dashboard</h3>
+        </div>
+        <button onclick="closeTeacherDashboard()" class="text-slate-400 hover:text-slate-600 p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Class Averages -->
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="bg-slate-50 p-4 rounded-lg text-center">
+          <span class="text-xs text-slate-400 block font-medium">Students Registered</span>
+          <span class="text-2xl font-black text-slate-700" id="dashTotalStudents">0</span>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-lg text-center">
+          <span class="text-xs text-slate-400 block font-medium">Class Avg. Score</span>
+          <span class="text-2xl font-black text-indigo-600" id="dashClassAvg">0.0%</span>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-lg text-center">
+          <span class="text-xs text-slate-400 block font-medium">Class High Score</span>
+          <span class="text-2xl font-black text-emerald-600" id="dashClassHigh">0/40</span>
+        </div>
+      </div>
+
+      <!-- Student Record Table -->
+      <div class="overflow-x-auto border border-slate-100 rounded-lg">
+        <table class="min-w-full divide-y divide-slate-200 text-xs">
+          <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider text-left">
+            <tr>
+              <th class="px-4 py-3">Student Name</th>
+              <th class="px-4 py-3">Student ID</th>
+              <th class="px-4 py-3">Date Taken</th>
+              <th class="px-4 py-3">Time Expended</th>
+              <th class="px-4 py-3 text-right">Correct Items</th>
+              <th class="px-4 py-3 text-right">Percentage</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700 font-medium" id="studentRecordsTable">
+            <!-- Dynamic Records via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 flex justify-end space-x-3">
+        <button onclick="clearAllData()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold py-2 px-4 rounded-lg text-xs transition">
+          Reset Diagnostics Database
+        </button>
+        <button onclick="closeTeacherDashboard()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-2 px-4 rounded-lg text-xs transition">
+          Close Dashboard
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-6 mt-8 border-t border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-center md:text-left">
+        <p class="font-bold text-slate-300">Grade 9 Mathematics Assessment Engine</p>
+        <p class="text-[10px] text-slate-500 mt-0.5">Designed with British voice-over, comprehensive bilingual explanations, and direct grade reports.</p>
+      </div>
+      <div class="flex space-x-4">
+        <span>Units: Trigonometry, Polygons, Similarity, and Vectors</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Assessment Data & Application Logic -->
+  <script>
+    // Complete 40-question Bank
+    const quizData = [
+      // PART I: MATCHING ITEMS (1 - 8)
+      {
+        id: 1,
+        part: "PART I: MATCHING ITEMS",
+        unit: "Trigonometry (Unit 5)",
+        type: "matching",
+        questionText: "Match Column A with Column B: Opposite side divided by Hypotenuse (sin θ)",
+        options: [
+          { key: "A", val: "k²" },
+          { key: "B", val: "Congruent Figures" },
+          { key: "C", val: "Unit Vector" },
+          { key: "D", val: "Zero (0)" },
+          { key: "E", val: "√(x² + y²)" },
+          { key: "F", val: "n * s" },
+          { key: "G", val: "360° / n" },
+          { key: "H", val: "Trigonometric ratio for a right-angled triangle" }
+        ],
+        correctAnswer: "H",
+        explanationEn: "In a right-angled triangle, the ratio of the side opposite to an acute angle to the hypotenuse is the sine of that angle (sin θ), which is a key trigonometric ratio.",
+        explanationAm: "በቀኝ ማዕዘን ትሪያንግል ውስጥ፣ ለአጣዳፊ አንግል ተቃራኒ የሆነው ጎን ለሰያፍ (hypotenuse) ያለው ንፅፅር ሳይን (sin θ) ይባላል። ይህ መሰረታዊ የትሪጎኖሜትሪ ንፅፅር ነው።"
+      },
+      {
+        id: 2,
+        part: "PART I: MATCHING ITEMS",
+        unit: "Polygons (Unit 6)",
+        type: "matching",
+        questionText: "Match Column A with Column B: Perimeter of a regular n-sided polygon with side s",
+        options: [
+          { key: "A", val: "k²" },
+          { key: "B", val: "Congruent Figures" },
+          { key: "C", val: "Unit Vector" },
+          { key: "D", val: "Zero (0)" },
+          { key: "E", val: "√(x² + y²)" },
+          { key: "F", val: "n * s" },
+          { key: "G", val: "360° / n" },
+          { key: "H", val: "Trigonometric ratio for a right-angled triangle" }
+        ],
+        correctAnswer: "F",
+        explanationEn: "The perimeter is the total boundary distance of a polygon. Since a regular polygon has n equal sides of length s, its perimeter is computed as n * s.",
+        explanationAm: "ዙሪያ (perimeter) ማለት የአንድ ፖሊጎን ድንበር ጠቅላላ ርዝመት ድምር ነው። አንድ መደበኛ ፖሊጎን n እኩል የሆኑ s ርዝመት ያላቸው ጎኖች ስላሉት፣ ዙሪያው በ n * s ይሰላል።"
+      },
+      {
+        id: 3,
+        part: "PART I: MATCHING ITEMS",
+        unit: "Polygons (Unit 6)",
+        type: "matching",
+        questionText: "Match Column A with Column B: Measure of each central angle of a regular polygon",
+        options: [
+          { key: "A", val: "k²" },
+          { key: "B", val: "Congruent Figures" },
+          { key: "C", val: "Unit Vector" },
+          { key: "D", val: "Zero (0)" },
+          { key: "E", val: "√(x² + y²)" },
+          { key: "F", val: "n * s" },
+          { key: "G", val: "360° / n" },
+          { key: "H", val: "Trigonometric ratio for a right-angled triangle" }
+        ],
+        correctAnswer: "G",
+        explanationEn: "The sum of the central angles of any polygon is always 360 degrees. For a regular polygon with n equal sides, each central angle is 360° / n.",
+        explanationAm: "የማንኛውም ፖሊጎን ማዕከላዊ አንግሎች ድምር 360 ዲግሪ ነው። መደበኛ ባለ n-ጎን ፖሊጎን ሲሆን፣ እያንዳንዱ ማዕከላዊ አንግል 360° / n ይሆናል።"
+      },
+      {
+        id: 4,
+        part: "PART I: MATCHING ITEMS",
+        unit: "Congruency & Similarity (Unit 7)",
+        type: "matching",
+        questionText: "Match Column A with Column B: Two figures with identical shape and size",
+        options: [
+          { key: "A", val: "k²" },
+          { key: "B", val: "Congruent Figures" },
+          { key: "C", val: "Unit Vector" },
+          { key: "D", val: "Zero (0)" },
+          { key: "E", val: "√(x² + y²)" },
+          { key: "F", val: "n * s" },
+          { key: "G", val: "360° / n" },
+          { key: "H", val: "Trigonometric ratio for a right-angled triangle" }
+        ],
+        correctAnswer: "B",
+        explanationEn: "Congruent figures are geometric figures that have identical dimensions (same size) and identical geometry (same shape).",
+        explanationAm: "ገጣጣሚ (Congruent) ምስሎች ማለት ተመሳሳይ ቅርፅ እና ተመሳሳይ መጠን ያላቸው የጂኦሜትሪ ምስሎች ናቸው።"
+      },
+      {
+        id: 5,
+        part: "PART I: MATCHING ITEMS",
+        unit: "Congruency & Similarity (Unit 7)",
+        type: "matching",
+        questionText: "Match Column A with Column B: Ratio of areas of two similar figures with scale factor k",
+        options: [
+          { key: "A", val: "k²" },
+          { key: "B", val: "Congruent Figures" },
+          { key: "C", val: "Unit Vector" },
+          { key: "D", val: "Zero (0)" },
+          { key: "E", val: "√(x² + y²)" },
+          { key: "F", val: "n * s" },
+          { key: "G", val: "360° / n" },
+          { key: "H", val: "Trigonometric ratio for a right-angled triangle" }
+        ],
+        correctAnswer: "A",
+        explanationEn: "If the linear scale factor between two similar figures is k, then the ratio of their corresponding surface areas is always proportional to the square of the scale factor, which is k².",
+        explanationAm: "የሁለት ተመሳሳይ ምስሎች የጎኖች ንፅፅር (scale factor) k ከሆነ፣ የቦታ ስፋታቸው (area) ንፅፅር ሁልጊዜ ከልኬት ሁኔታው ስኩዌር (k²) ጋር ተመጣጣኝ ነው።"
+      },
+      {
+        id: 6,
+        part: "PART I: MATCHING ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "matching",
+        questionText: "Match Column A with Column B: A vector with a magnitude of 1",
+        options: [
+          { key: "A", val: "k²" },
+          { key: "B", val: "Congruent Figures" },
+          { key: "C", val: "Unit Vector" },
+          { key: "D", val: "Zero (0)" },
+          { key: "E", val: "√(x² + y²)" },
+          { key: "F", val: "n * s" },
+          { key: "G", val: "360° / n" },
+          { key: "H", val: "Trigonometric ratio for a right-angled triangle" }
+        ],
+        correctAnswer: "C",
+        explanationEn: "By mathematical definition, any vector that possesses a length (magnitude) of exactly 1 is designated as a unit vector.",
+        explanationAm: "በትርጉም መሰረት፣ ርዝመቱ ወይም ክብደቱ (magnitude) በትክክል 1 የሆነ ቬክተር ዩኒት ቬክተር (Unit Vector) ይባላል።"
+      },
+      {
+        id: 7,
+        part: "PART I: MATCHING ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "matching",
+        questionText: "Match Column A with Column B: Dot product of two perpendicular vectors",
+        options: [
+          { key: "A", val: "k²" },
+          { key: "B", val: "Congruent Figures" },
+          { key: "C", val: "Unit Vector" },
+          { key: "D", val: "Zero (0)" },
+          { key: "E", val: "√(x² + y²)" },
+          { key: "F", val: "n * s" },
+          { key: "G", val: "360° / n" },
+          { key: "H", val: "Trigonometric ratio for a right-angled triangle" }
+        ],
+        correctAnswer: "D",
+        explanationEn: "The dot product of vectors u and v is computed as |u||v| cos θ. Since perpendicular vectors meet at θ = 90° and cos 90° = 0, their dot product is always zero.",
+        explanationAm: "የሁለት ቬክተሮች የነጥብ ብዜት (dot product) |u||v| cos θ ነው። perpendicular (ቀጥተኛ) ቬክተሮች በመካከላቸው ያለው ማዕዘን 90° ሲሆን፣ cos 90° = 0 ስለሚሆን ብዜታቸው ሁልጊዜ ዜሮ ነው።"
+      },
+      {
+        id: 8,
+        part: "PART I: MATCHING ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "matching",
+        questionText: "Match Column A with Column B: Magnitude of vector u = (x, y)",
+        options: [
+          { key: "A", val: "k²" },
+          { key: "B", val: "Congruent Figures" },
+          { key: "C", val: "Unit Vector" },
+          { key: "D", val: "Zero (0)" },
+          { key: "E", val: "√(x² + y²)" },
+          { key: "F", val: "n * s" },
+          { key: "G", val: "360° / n" },
+          { key: "H", val: "Trigonometric ratio for a right-angled triangle" }
+        ],
+        correctAnswer: "E",
+        explanationEn: "Based on the Pythagorean theorem applied in Cartesian space, the length or magnitude of a 2D vector u = (x, y) is calculated as √(x² + y²).",
+        explanationAm: "በፓይታጎራስ ቲዎረም መሰረት፣ በ2D ካርቴዥያን መገኛ ላይ የቬክተር u = (x, y) ርዝመት ወይም መጠን (magnitude) የሚሰላው √(x² + y²) ፎርሙላን በመጠቀም ነው።"
+      },
+
+      // PART II: TRUE OR FALSE ITEMS (9 - 13)
+      {
+        id: 9,
+        part: "PART II: TRUE OR FALSE ITEMS",
+        unit: "Trigonometry (Unit 5)",
+        type: "tf",
+        questionText: "For any acute angle θ in a right-angled triangle, sin θ can never be greater than 1.",
+        options: ["TRUE", "FALSE"],
+        correctAnswer: "TRUE",
+        explanationEn: "True. Because the sine function is defined as opposite side over hypotenuse, and the hypotenuse is strictly the longest side of a right-angled triangle, the ratio cannot exceed 1.",
+        explanationAm: "እውነት። ሳይን ማለት ተቃራኒ ሲካፈል ለሰያፍ ነው። በቀኝ ማዕዘን ትሪያንግል ውስጥ ደግሞ ሰያፉ (hypotenuse) ሁልጊዜ ረጅሙ ጎን ስለሆነ፣ ይህ ንፅፅር ከ 1 በላይ መሆን አይችልም።"
+      },
+      {
+        id: 10,
+        part: "PART II: TRUE OR FALSE ITEMS",
+        unit: "Polygons (Unit 6)",
+        type: "tf",
+        questionText: "Every regular polygon has exactly the same number of lines of symmetry as its number of sides.",
+        options: ["TRUE", "FALSE"],
+        correctAnswer: "TRUE",
+        explanationEn: "True. A regular polygon with n vertices/sides possesses exactly n lines of reflectional symmetry.",
+        explanationAm: "እውነት። ማንኛውም መደበኛ ባለ n-ጎን ፖሊጎን በትክክል n የተመጣጣኝነት መስመሮች (lines of symmetry) አሉት።"
+      },
+      {
+        id: 11,
+        part: "PART II: TRUE OR FALSE ITEMS",
+        unit: "Congruency & Similarity (Unit 7)",
+        type: "tf",
+        questionText: "If two triangles are similar, then their corresponding sides are equal in length.",
+        options: ["TRUE", "FALSE"],
+        correctAnswer: "FALSE",
+        explanationEn: "False. Similar triangles have equal corresponding angles, but their corresponding sides are proportional (not necessarily equal in length). It is congruent triangles that have equal side lengths.",
+        explanationAm: "ሐሰት። ተመሳሳይ ትሪያንግሎች ተመጣጣኝ ማዕዘናት አሏቸው እንጂ ተጓዳኝ ጎኖቻቸው እኩል ርዝመት የላቸውም። ጎኖቻቸው እኩል የሚሆኑት በገጣጣሚ (congruent) ትሪያንግሎች ውስጥ ብቻ ነው።"
+      },
+      {
+        id: 12,
+        part: "PART II: TRUE OR FALSE ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "tf",
+        questionText: "If vector a is parallel to vector b, then a must have the exact same magnitude as b.",
+        options: ["TRUE", "FALSE"],
+        correctAnswer: "FALSE",
+        explanationEn: "False. Parallel vectors share the same direction (or opposite direction) but can scale to entirely different magnitudes.",
+        explanationAm: "ሐሰት። ትይዩ ቬክተሮች ተመሳሳይ ወይም ተቃራኒ አቅጣጫ አላቸው እንጂ መጠናቸው (magnitude) እኩል መሆን የለበትም።"
+      },
+      {
+        id: 13,
+        part: "PART II: TRUE OR FALSE ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "tf",
+        questionText: "The dot product of two vectors is always a scalar value, not a vector.",
+        options: ["TRUE", "FALSE"],
+        correctAnswer: "TRUE",
+        explanationEn: "True. By definition, the dot product (also known as scalar product) multiplies vector components to yield a single real number (scalar value).",
+        explanationAm: "እውነት። የሁለት ቬክተሮች የነጥብ ብዜት (dot product) ሁልጊዜ ስካላር (ቁጥር) እንጂ ቬክተር አይሰጥም።"
+      },
+
+      // PART III: FILL IN THE BLANKS (14 - 19)
+      {
+        id: 14,
+        part: "PART III: FILL IN THE BLANKS",
+        unit: "Trigonometry (Unit 5)",
+        type: "fib",
+        questionText: "In a right-angled triangle, if tan θ = 1, then the acute angle θ is equal to _____ degrees.",
+        correctAnswer: "45",
+        explanationEn: "The tangent of an angle is opposite over adjacent. When tan θ = 1, the opposite and adjacent sides are of equal length. For acute angles, this occurs precisely at 45°.",
+        explanationAm: "tan θ = ተቃራኒ ሲካፈል ለአጠገብ ነው። tan θ = 1 ሲሆን ተቃራኒ እና አጠገብ ጎኖች እኩል ናቸው። ይህ ደግሞ በአጣዳፊ ማዕዘናት ውስጥ የሚከሰተው በ 45 ዲግሪ ላይ ብቻ ነው።"
+      },
+      {
+        id: 15,
+        part: "PART III: FILL IN THE BLANKS",
+        unit: "Polygons (Unit 6)",
+        type: "fib",
+        questionText: "The sum of all interior angles of a regular hexagon is equal to _____ degrees.",
+        correctAnswer: "720",
+        explanationEn: "The formula for the sum of interior angles of any polygon is (n - 2) * 180°. For a hexagon, n = 6. Thus, (6 - 2) * 180° = 4 * 180° = 720°.",
+        explanationAm: "የፖሊጎን የውስጥ ማዕዘናት ድምር ፎርሙላ (n - 2) * 180° ነው። ባለ ስድስት ጎን (n = 6) ሲሆን፣ (6 - 2) * 180° = 4 * 180° = 720° ይሆናል።"
+      },
+      {
+        id: 16,
+        part: "PART III: FILL IN THE BLANKS",
+        unit: "Polygons (Unit 6)",
+        type: "fib",
+        questionText: "The segment extending from the center of a regular polygon perpendicular to any of its sides is called the _____.",
+        correctAnswer: "apothem",
+        explanationEn: "The perpendicular line segment from the center of a regular polygon to any of its flat sides is known as the apothem.",
+        explanationAm: "ከመደበኛ ፖሊጎን መሃል ተነስቶ ወደ ማናቸውም ጎን ቀጥ ብሎ የሚሰመረው መስመር አፖተም (apothem) ይባላል።"
+      },
+      {
+        id: 17,
+        part: "PART III: FILL IN THE BLANKS",
+        unit: "Congruency & Similarity (Unit 7)",
+        type: "fib",
+        questionText: "If two triangles are similar with a side ratio of 3:4, the ratio of their corresponding perimeters is _____.",
+        correctAnswer: "3:4",
+        explanationEn: "For similar geometric figures, the ratio of their perimeters is always equal to the linear ratio of their corresponding sides, which is 3:4.",
+        explanationAm: "ተመሳሳይ ምስሎች የዙሪያቸው ንፅፅር ሁልጊዜ ከጎኖቻቸው የርዝመት ንፅፅር ጋር እኩል ነው። ስለዚህ የዙሪያቸው ንፅፅር 3:4 ይሆናል።"
+      },
+      {
+        id: 18,
+        part: "PART III: FILL IN THE BLANKS",
+        unit: "Vectors (Unit 8)",
+        type: "fib",
+        questionText: "A vector whose initial point and terminal point are identical is called a _____ vector.",
+        correctAnswer: "zero",
+        explanationEn: "A vector with a magnitude of 0 and no specific direction, because its initial and terminal points are identical, is called a zero vector (or null vector).",
+        explanationAm: "መጀመሪያው እና መድረሻው አንድ የሆኑበት ቬክተር፣ መጠኑ (magnitude) ዜሮ ሲሆን፣ ዜሮ ቬክተር (zero or null vector) ይባላል።"
+      },
+      {
+        id: 19,
+        part: "PART III: FILL IN THE BLANKS",
+        unit: "Vectors (Unit 8)",
+        type: "fib",
+        questionText: "If vector v = (3, -4), then its component magnitude v is equal to _____.",
+        correctAnswer: "5",
+        explanationEn: "The magnitude is calculated as √[x² + y²] = √[3² + (-4)²] = √[9 + 16] = √25 = 5.",
+        explanationAm: "የቬክተር መጠን የሚሰላው √[x² + y²] በሆነው ፎርሙላ ነው። √[3² + (-4)²] = √[9 + 16] = √25 = 5 ይሆናል።"
+      },
+
+      // PART IV: MULTIPLE CHOICE ITEMS (20 - 40)
+      {
+        id: 20,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Trigonometry (Unit 5)",
+        type: "mc",
+        questionText: "In a right-angled triangle, if the hypotenuse is 10 cm and the adjacent side to angle θ is 8 cm, what is cos θ?",
+        options: ["A. 0.6", "B. 0.8", "C. 1.25", "D. 0.75"],
+        correctAnswer: "B",
+        explanationEn: "Cosine is defined as adjacent side over hypotenuse. Thus, cos θ = 8 cm / 10 cm = 0.8.",
+        explanationAm: "ኮሳይን (cos θ) ማለት አጠገብ ጎን ለሰያፍ (hypotenuse) ሲካፈል ነው። ስለዚህ cos θ = 8 cm / 10 cm = 0.8 ይሆናል።"
+      },
+      {
+        id: 21,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Trigonometry (Unit 5)",
+        type: "mc",
+        questionText: "Which of the following is exactly equal to sin 30°?",
+        options: ["A. √3/2", "B. 1/2", "C. √2/2", "D. 1"],
+        correctAnswer: "B",
+        explanationEn: "Sin 30° is a standard trigonometric value and is exactly equal to 0.5 or 1/2.",
+        explanationAm: "sin 30° መደበኛ የታወቀ ዋጋ ሲሆን ከ 1/2 (ወይም 0.5) ጋር እኩል ነው።"
+      },
+      {
+        id: 22,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Trigonometry (Unit 5)",
+        type: "mc",
+        questionText: "If sin θ = 3/5 and cos θ = 4/5, then what is the value of tan θ?",
+        options: ["A. 3/4", "B. 4/3", "C. 5/3", "D. 7/5"],
+        correctAnswer: "A",
+        explanationEn: "Using the trigonometric identity tan θ = sin θ / cos θ, we get (3/5) / (4/5) = 3/4.",
+        explanationAm: "የታወቀውን ትሪጎኖሜትሪክ ማቀናበሪያ በመጠቀም tan θ = sin θ / cos θ = (3/5) / (4/5) = 3/4 ይሆናል።"
+      },
+      {
+        id: 23,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Trigonometry (Unit 5)",
+        type: "mc",
+        questionText: "According to the fundamental trigonometric identity, for any acute angle θ, sin²θ + cos²θ equals:",
+        options: ["A. 0", "B. 0.5", "C. 1", "D. 2"],
+        correctAnswer: "C",
+        explanationEn: "By the Pythagorean trigonometric identity, sin²θ + cos²θ = 1 holds true for any angle θ.",
+        explanationAm: "በትሪጎኖሜትሪ መሰረታዊ የፓይታጎራስ ህግ መሰረት፣ ለማንኛውም አንግል θ, sin²θ + cos²θ = 1 ነው።"
+      },
+      {
+        id: 24,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Trigonometry (Unit 5)",
+        type: "mc",
+        questionText: "A ladder leans against a vertical wall making an angle of 60° with the ground. If the foot of the ladder is 5 meters away from the wall, how long is the ladder?",
+        options: ["A. 5 m", "B. 10 m", "C. 7.5 m", "D. 5√3 m"],
+        correctAnswer: "B",
+        explanationEn: "Let L be the length of the ladder (hypotenuse). cos 60° = adjacent / hypotenuse = 5 / L. Since cos 60° = 0.5, we have 0.5 = 5 / L, which means L = 10 m.",
+        explanationAm: "መሰላሉን L (ሰያፍ) እንበለው። cos 60° = አጠገብ / ሰያፍ = 5 / L. cos 60° = 0.5 ስለሆነ፣ L = 10 ሜትር ይሆናል።"
+      },
+      {
+        id: 25,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Trigonometry (Unit 5)",
+        type: "mc",
+        questionText: "As the measure of an acute angle θ increases from 0° to 90°, the value of cos θ:",
+        options: ["A. Increases", "B. Decreases", "C. Remains constant", "D. First decreases then increases"],
+        correctAnswer: "B",
+        explanationEn: "At θ = 0°, cos 0° = 1. At θ = 95°, cos 90° = 0. Therefore, as the angle increases, the cosine value decreases.",
+        explanationAm: "በ 0° ላይ የኮሳይን ዋጋ 1 ነው። በ 90° ላይ ደግሞ 0 ነው። ስለዚህ አንግሉ ሲጨምር ኮሳይን ይቀንሳል።"
+      },
+      {
+        id: 26,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Polygons (Unit 6)",
+        type: "mc",
+        questionText: "What is the measure of each interior angle of a regular octagon (8-sided polygon)?",
+        options: ["A. 120°", "B. 135°", "C. 108°", "D. 144°"],
+        correctAnswer: "B",
+        explanationEn: "Interior angle of a regular polygon = (n - 2) * 180° / n. For an octagon, (8 - 2) * 180° / 8 = 6 * 180° / 8 = 1080° / 8 = 135°.",
+        explanationAm: "የመደበኛ ፖሊጎን የአንድ የውስጥ ማዕዘን መለኪያ = (n - 2) * 180° / n ነው። ለባለ ስምንት ጎን (octagon)፣ (8 - 2) * 180° / 8 = 135° ይሆናል።"
+      },
+      {
+        id: 27,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Polygons (Unit 6)",
+        type: "mc",
+        questionText: "If each exterior angle of a regular polygon is 45°, how many sides does the polygon have?",
+        options: ["A. 6", "B. 8", "C. 10", "D. 12"],
+        correctAnswer: "B",
+        explanationEn: "The sum of exterior angles is always 360°. Number of sides = 360° / exterior angle = 360° / 45° = 8.",
+        explanationAm: "የማንኛውም ፖሊጎን የውጭ ማዕዘናት ድምር 360° ነው። የጎኖች ብዛት = 360° / የውጭ ማዕዘን = 360° / 45° = 8 ይሆናል።"
+      },
+      {
+        id: 28,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Polygons (Unit 6)",
+        type: "mc",
+        questionText: "The formula to find the area of a regular polygon with perimeter P and apothem a is:",
+        options: ["A. A = P * a", "B. A = 0.5 * P * a", "C. A = P / a", "D. A = n * a²"],
+        correctAnswer: "B",
+        explanationEn: "The area of a regular polygon can be viewed as the sum of congruent triangles, resulting in the formula Area = 0.5 * Perimeter * apothem.",
+        explanationAm: "የመደበኛ ፖሊጎን ስፋት በውስጡ ያሉ የትሪያንግሎች ድምር ሲሆን፣ ፎርሙላው ስፋት = 0.5 * ዙሪያ * አፖተም (A = 0.5 * P * a) ይሆናል።"
+      },
+      {
+        id: 29,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Polygons (Unit 6)",
+        type: "mc",
+        questionText: "Which regular polygon can tile a flat surface perfectly without gaps or overlaps (tessellation)?",
+        options: ["A. Regular Pentagon", "B. Regular Hexagon", "C. Regular Octagon", "D. Regular Heptagon"],
+        correctAnswer: "B",
+        explanationEn: "A regular hexagon can tile a surface perfectly because its interior angle (120°) is a factor of 360° (120° * 3 = 360°). Pentagons (108°) and octagons (135°) cannot.",
+        explanationAm: "መደበኛ ሄክሳጎን (ባለ ስድስት ጎን) የውስጥ ማዕዘኑ 120° ስለሆነና 120 ደግሞ የ 360 አካፋይ በመሆኑ ጠፍጣፋ ቦታን ያለ ክፍተት መሸፈን (tessellate) ይችላል።"
+      },
+      {
+        id: 30,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Polygons (Unit 6)",
+        type: "mc",
+        questionText: "A regular pentagon has how many distinct lines of symmetry?",
+        options: ["A. 3", "B. 4", "C. 5", "D. 10"],
+        correctAnswer: "C",
+        explanationEn: "A regular pentagon has exactly 5 lines of symmetry, each passing through a vertex and the midpoint of the opposite side.",
+        explanationAm: "መደበኛ ፔንታጎን (ባለ አምስት ጎን) በትክክል 5 የተመጣጣኝነት መስመሮች (lines of symmetry) አሉት።"
+      },
+      {
+        id: 31,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Congruency & Similarity (Unit 7)",
+        type: "mc",
+        questionText: "If triangle ΔABC ≅ ΔPQR under the SAS congruence criteria, which statement must be true?",
+        options: ["A. AB = PQ", "B. AC = QR", "C. ∠A = ∠R", "D. BC = PR"],
+        correctAnswer: "A",
+        explanationEn: "By corresponding parts of congruent triangles (CPCTC), if ΔABC ≅ ΔPQR, then side AB must be equal to PQ.",
+        explanationAm: "ትሪያንግል ΔABC እና ΔPQR ገጣጣሚ ከሆኑ፣ ተጓዳኝ ጎናቸው AB ከ PQ ጋር እኩል መሆን አለበት።"
+      },
+      {
+        id: 32,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Congruency & Similarity (Unit 7)",
+        type: "mc",
+        questionText: "If two triangles are similar with a scale factor of k = 3, and the area of the smaller triangle is 12 cm², what is the area of the larger triangle?",
+        options: ["A. 36 cm²", "B. 48 cm²", "C. 108 cm²", "D. 144 cm²"],
+        correctAnswer: "C",
+        explanationEn: "The ratio of areas is k² = 3² = 9. Therefore, Area of larger = 9 * Area of smaller = 9 * 12 cm² = 108 cm².",
+        explanationAm: "የቦታ ስፋት ንፅፅር ከልኬት ሁኔታው ስኩዌር ጋር እኩል ነው (k² = 3² = 9)። ስለዚህ የትልቁ ስፋት = 9 * 12 = 108 ሴ.ሜ² ይሆናል።"
+      },
+      {
+        id: 33,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Congruency & Similarity (Unit 7)",
+        type: "mc",
+        questionText: "Which of the following is NOT a valid theorem to prove similarity of two triangles?",
+        options: ["A. AA", "B. SAS", "C. SSS", "D. SSA"],
+        correctAnswer: "D",
+        explanationEn: "AA, SAS, and SSS are valid similarity theorems. SSA (Side-Side-Angle) is not a mathematically valid theorem for similarity or congruence.",
+        explanationAm: "AA, SAS, እና SSS የታወቁ የትሪያንግል ተመሳሳይነት ማረጋገጫዎች ሲሆኑ፣ SSA (ጎን-ጎን-አንግል) ግን ህጋዊ ማረጋገጫ አይደለም።"
+      },
+      {
+        id: 34,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Congruency & Similarity (Unit 7)",
+        type: "mc",
+        questionText: "A tree casts a shadow of 12 meters long. At the same time, a vertical meter rule (1 m tall) casts a shadow of 1.5 meters long. How tall is the tree?",
+        options: ["A. 8 m", "B. 9 m", "C. 18 m", "D. 16 m"],
+        correctAnswer: "A",
+        explanationEn: "Using similar triangles, Height of tree / Shadow of tree = Height of rule / Shadow of rule => H / 12 = 1 / 1.5 => H = 12 / 1.5 = 8 m.",
+        explanationAm: "በትሪያንግል ተመሳሳይነት መሰረት፣ የዛፉ ቁመት / የዛፉ ጥላ = የዱላው ቁመት / የዱላው ጥላ => H / 12 = 1 / 1.5 => H = 12 / 1.5 = 8 ሜትር ይሆናል።"
+      },
+      {
+        id: 35,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "mc",
+        questionText: "Given vectors u = (2, 5) and v = (-1, 3), what are the components of the resultant vector u + v?",
+        options: ["A. (1, 8)", "B. (3, 2)", "C. (-2, 15)", "D. (1, 2)"],
+        correctAnswer: "A",
+        explanationEn: "To add vectors, sum their corresponding components: u + v = (2 + (-1), 5 + 3) = (1, 8).",
+        explanationAm: "ቬክተሮችን ለመደመር ተጓዳኝ አካላቶቻቸውን መደመር ነው: u + v = (2 + (-1), 5 + 3) = (1, 8) ይሆናል።"
+      },
+      {
+        id: 36,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "mc",
+        questionText: "What is the scalar (dot) product of the vectors a = (3, 2) and b = (4, -5)?",
+        options: ["A. 22", "B. 2", "C. -2", "D. 7"],
+        correctAnswer: "B",
+        explanationEn: "The scalar product is a · b = (a_x * b_x) + (a_y * b_y) = (3 * 4) + (2 * -5) = 12 - 10 = 2.",
+        explanationAm: "የነጥብ ብዜት (dot product) a · b = (3 * 4) + (2 * -5) = 12 - 10 = 2 ይሆናል።"
+      },
+      {
+        id: 37,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "mc",
+        questionText: "If a vector has an initial point A(1, 2) and terminal point B(4, 6), its position vector component form is:",
+        options: ["A. (5, 8)", "B. (3, 4)", "C. (-3, -4)", "D. (4, 3)"],
+        correctAnswer: "B",
+        explanationEn: "The position vector AB is (x_2 - x_1, y_2 - y_1) = (4 - 1, 6 - 2) = (3, 4).",
+        explanationAm: "የቬክተር መገኛ (position vector) AB = (x_2 - x_1, y_2 - y_1) = (4 - 1, 6 - 2) = (3, 4) ይሆናል።"
+      },
+      {
+        id: 38,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "mc",
+        questionText: "If vector m = (6, 8), what is the unit vector in the direction of m?",
+        options: ["A. (0.6, 0.8)", "B. (1, 1)", "C. (3, 4)", "D. (0.3, 0.4)"],
+        correctAnswer: "A",
+        explanationEn: "Magnitude of m = √(6² + 8²) = √100 = 10. The unit vector is m / |m| = (6/10, 8/10) = (0.6, 0.8).",
+        explanationAm: "የ ቬክተር m መጠን = √(6² + 8²) = 10 ነው። ዩኒት ቬክተሩ = (6/10, 8/10) = (0.6, 0.8) ይሆናል።"
+      },
+      {
+        id: 39,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "mc",
+        questionText: "Two vectors are parallel if and only if one is a _____ multiple of the other.",
+        options: ["A. Vector", "B. Scalar", "C. Negative", "D. Perpendicular"],
+        correctAnswer: "B",
+        explanationEn: "Two vectors u and v are parallel if u = k * v, where k is a scalar multiple (real number multiplier).",
+        explanationAm: "ሁለት ቬክተሮች ትይዩ የሚሆኑት አንደኛው የሌላኛው ስካላር (scalar) ብዜት ሲሆን ብቻ ነው።"
+      },
+      {
+        id: 40,
+        part: "PART IV: MULTIPLE CHOICE ITEMS",
+        unit: "Vectors (Unit 8)",
+        type: "mc",
+        questionText: "The magnitude of the zero vector is always:",
+        options: ["A. 1", "B. Variable", "C. 0", "D. Undefined"],
+        correctAnswer: "C",
+        explanationEn: "By standard geometric definition, a zero vector has zero length, meaning its magnitude is always exactly 0.",
+        explanationAm: "በትርጉም መሰረት፣ የዜሮ ቬክተር ርዝመት ወይም መጠን (magnitude) ሁልጊዜ 0 ነው።"
+      }
+    ];
+
+    // State variables
+    let currentIdx = 0;
+    let answersState = {}; // Store student answers: { questionId: answer }
+    let visitedState = {}; // { questionId: true }
+    let startTime = null;
+    let timerInterval = null;
+    let totalExamDurationSeconds = 3600; // 60 minutes
+    let timeRemainingSeconds = 3600;
+    let synth = window.speechSynthesis;
+    let britishVoice = null;
+    let voiceActive = true;
+
+    // Load voices & look for British voice
+    function loadVoices() {
+      if (!synth) return;
+      const voices = synth.getVoices();
+      // Look for British Accent en-GB
+      britishVoice = voices.find(v => v.lang.includes('en-GB') || v.name.includes('Great Britain') || v.name.includes('United Kingdom'));
+      if (!britishVoice) {
+        // Fallback to any English voice
+        britishVoice = voices.find(v => v.lang.startsWith('en'));
+      }
+      
+      const voiceDisplay = document.getElementById('voiceNameDisplay');
+      if (voiceDisplay) {
+        voiceDisplay.textContent = britishVoice ? "British Accent Active" : "Default Accent Active";
+      }
+    }
+    
+    if (synth) {
+      if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = loadVoices;
+      }
+      loadVoices();
+    }
+
+    // Initialize application on window load
+    window.onload = function() {
+      loadHistoricalRecords();
+    };
+
+    // Toggle speech system
+    function toggleSpeech() {
+      voiceActive = !voiceActive;
+      const btn = document.getElementById('btnVoiceToggle');
+      if (voiceActive) {
+        btn.innerHTML = '<i class="fa-solid fa-volume-high text-sm text-emerald-400"></i>';
+        speakText("Narration system online.");
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-volume-xmark text-sm text-rose-400"></i>';
+        stopSpeech();
+      }
+    }
+
+    function stopSpeech() {
+      if (synth) {
+        synth.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!synth || !voiceActive) return;
+      synth.cancel(); // Stop anything playing
+      
+      // Clean math markers from text to make speech natural
+      let cleanText = text.replace(/θ/g, "theta")
+                          .replace(/sin/g, "sine")
+                          .replace(/cos/g, "cosine")
+                          .replace(/tan/g, "tangent")
+                          .replace(/²/g, "squared")
+                          .replace(/√/g, "square root of")
+                          .replace(/Δ/g, "triangle")
+                          .replace(/≅/g, "is congruent to")
+                          .replace(/·/g, "dot");
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (britishVoice) {
+        utterance.voice = britishVoice;
+      }
+      utterance.rate = 0.9; // Slightly slower for clear instruction
+      utterance.pitch = 1.0;
+      synth.speak(utterance);
+    }
+
+    // Student Registration -> Start Quiz
+    function startAssessment(event) {
+      event.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const id = document.getElementById('studentId').value.trim();
+      
+      if (!name || !id) {
+        showFeedbackToast("Please provide your Name and ID to proceed.", "error");
+        return;
+      }
+
+      // Configure identity banners
+      document.getElementById('badgeStudentName').textContent = name;
+      document.getElementById('badgeStudentId').textContent = "ID: " + id;
+      
+      // Set initials avatar
+      const initials = name.split(" ").map(n => n[0]).join("").toUpperCase().substring(0,2);
+      document.getElementById('avatarBadge').textContent = initials;
+
+      // Swap screens
+      document.getElementById('registrationScreen').classList.add('hidden');
+      document.getElementById('assessmentScreen').classList.remove('hidden');
+      document.getElementById('narratorControls').classList.remove('hidden');
+
+      // Initialize quiz tracking
+      currentIdx = 0;
+      answersState = {};
+      visitedState = { 1: true };
+      startTime = new Date();
+      timeRemainingSeconds = totalExamDurationSeconds;
+      
+      // Render
+      renderQuestionGrid();
+      loadQuestion(0);
+      startTimer();
+      updateNavigationStats();
+
+      // Welcome voice
+      speakText(`Welcome, ${name}. Your Grade 9 Mathematics Assessment has officially begun. You have 60 minutes.`);
+    }
+
+    // Dynamic Timer Logic
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      
+      const timerElement = document.getElementById('timer');
+      timerInterval = setInterval(() => {
+        timeRemainingSeconds--;
+        
+        if (timeRemainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerElement.textContent = "Time: Expired";
+          timerElement.style.color = "#ef4444";
+          speakText("Attention. Your time has expired. The test is being submitted automatically.");
+          endExam(true); // Auto-submit
+          return;
+        }
+
+        const mins = Math.floor(timeRemainingSeconds / 60);
+        const secs = timeRemainingSeconds % 60;
+        timerElement.textContent = `Time: ${mins}m ${secs < 10 ? '0' : ''}${secs}s`;
+        
+        // Warning triggers
+        if (timeRemainingSeconds === 300) { // 5 mins left
+          timerElement.classList.add('animate-pulse');
+          speakText("Warning. You have five minutes remaining to complete your assessment.");
+        }
+      }, 1000);
+    }
+
+    // Render Question Map / Side Navigation Grid
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      
+      quizData.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `grid-btn-${q.id}`;
+        btn.className = getGridButtonClass(q.id, idx);
+        btn.textContent = q.id;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function getGridButtonClass(qId, index) {
+      const base = "h-8 w-8 text-xs font-bold rounded-lg flex items-center justify-center transition border ";
+      
+      if (index === currentIdx) {
+        return base + "bg-indigo-600 text-white border-indigo-700 shadow-md ring-2 ring-indigo-400 ring-offset-1";
+      }
+      
+      const studentAns = answersState[qId];
+      if (studentAns !== undefined) {
+        const qObj = quizData.find(item => item.id === qId);
+        if (studentAns === qObj.correctAnswer) {
+          return base + "bg-emerald-50 text-emerald-700 border-emerald-300";
+        } else {
+          return base + "bg-rose-50 text-rose-700 border-rose-300";
+        }
+      }
+      
+      if (visitedState[qId]) {
+        return base + "bg-slate-100 text-slate-600 border-slate-300";
+      }
+      
+      return base + "bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100";
+    }
+
+    function updateNavigationStats() {
+      const total = quizData.length;
+      const answered = Object.keys(answersState).length;
+      const remaining = total - answered;
+      const progress = Math.round((answered / total) * 100);
+
+      document.getElementById('statAnswered').textContent = `${answered}/${total}`;
+      document.getElementById('statRemaining').textContent = remaining;
+      document.getElementById('progressPct').textContent = `${progress}% completed`;
+    }
+
+    // Load target question configuration
+    function loadQuestion(index) {
+      currentIdx = index;
+      const q = quizData[index];
+      visitedState[q.id] = true;
+      
+      // Update UI displays
+      document.getElementById('questionPart').textContent = q.part;
+      document.getElementById('questionUnit').textContent = `Unit Reference: ${q.unit}`;
+      document.getElementById('questionCounter').innerHTML = `Q ${q.id} <span class="text-slate-300 text-sm">/ 40</span>`;
+      document.getElementById('watermarkNum').textContent = `Q${q.id}`;
+      document.getElementById('questionText').textContent = q.questionText;
+
+      // Update Back button state
+      document.getElementById('btnPrev').disabled = (index === 0);
+
+      // Handle next vs submit visibility
+      const isLast = (index === quizData.length - 1);
+      if (isLast) {
+        document.getElementById('btnNext').classList.add('hidden');
+        document.getElementById('btnSkip').classList.add('hidden');
+        document.getElementById('btnSubmitExam').classList.remove('hidden');
+      } else {
+        document.getElementById('btnNext').classList.remove('hidden');
+        document.getElementById('btnSkip').classList.remove('hidden');
+        document.getElementById('btnSubmitExam').classList.add('hidden');
+      }
+
+      // Load Answers Interface based on item type
+      renderAnswerInterface(q);
+
+      // Highlight grid
+      renderQuestionGrid();
+
+      // Trigger Narrator
+      if (document.getElementById('autoNarrate').checked) {
+        readCurrentQuestion();
+      } else {
+        // Just hide previous feedback if transitioning manually
+        hideFeedbackCard();
+      }
+    }
+
+    function renderAnswerInterface(q) {
+      const container = document.getElementById('answersContainer');
+      container.innerHTML = '';
+      hideFeedbackCard();
+
+      const existingAns = answersState[q.id];
+
+      // PART I & IV: Matching / Multiple Choice
+      if (q.type === 'mc' || q.type === 'matching') {
+        q.options.forEach(opt => {
+          const optKey = opt.key || opt.substring(0,1); // handle clean array
+          const optVal = opt.val || opt;
+
+          const btn = document.createElement('button');
+          btn.type = "button";
+          btn.className = "w-full text-left p-4 rounded-xl border transition flex items-center justify-between ";
+          
+          if (existingAns !== undefined) {
+            // Already answered: style instantly with results
+            if (optKey === q.correctAnswer) {
+              btn.className += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ring-2 ring-emerald-200";
+              btn.innerHTML = `<span>${optVal}</span> <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+            } else if (optKey === existingAns) {
+              btn.className += "bg-rose-50 border-rose-500 text-rose-950 font-semibold ring-2 ring-rose-200";
+              btn.innerHTML = `<span>${optVal}</span> <i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+            } else {
+              btn.className += "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed";
+              btn.innerHTML = `<span>${optVal}</span>`;
+            }
+            btn.disabled = true;
+          } else {
+            // Active selection button
+            btn.className += "bg-slate-50 hover:bg-white hover:border-indigo-400 border-slate-200 hover:shadow-sm active:bg-slate-100 text-slate-700";
+            btn.innerHTML = `<span>${optVal}</span>`;
+            btn.onclick = () => submitAnswer(q.id, optKey);
+          }
+          container.appendChild(btn);
+        });
+
+        if (existingAns !== undefined) {
+          revealFeedback(q, existingAns === q.correctAnswer);
+        }
+      }
+
+      // PART II: True or False
+      else if (q.type === 'tf') {
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = "button";
+          btn.className = "w-full text-left p-4 rounded-xl border transition flex items-center justify-between ";
+
+          if (existingAns !== undefined) {
+            if (opt === q.correctAnswer) {
+              btn.className += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ring-2 ring-emerald-200";
+              btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+            } else if (opt === existingAns) {
+              btn.className += "bg-rose-50 border-rose-500 text-rose-950 font-semibold ring-2 ring-rose-200";
+              btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+            } else {
+              btn.className += "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed";
+              btn.innerHTML = `<span>${opt}</span>`;
+            }
+            btn.disabled = true;
+          } else {
+            btn.className += "bg-slate-50 hover:bg-white hover:border-indigo-400 border-slate-200 hover:shadow-sm active:bg-slate-100 text-slate-700";
+            btn.innerHTML = `<span>${opt}</span>`;
+            btn.onclick = () => submitAnswer(q.id, opt);
+          }
+          container.appendChild(btn);
+        });
+
+        if (existingAns !== undefined) {
+          revealFeedback(q, existingAns === q.correctAnswer);
+        }
+      }
+
+      // PART III: Fill in the Blanks
+      else if (q.type === 'fib') {
+        const wrapper = document.createElement('div');
+        wrapper.className = "space-y-3";
+
+        const inputGroup = document.createElement('div');
+        inputGroup.className = "relative flex rounded-xl shadow-sm";
+
+        const input = document.createElement('input');
+        input.type = "text";
+        input.id = `fib-input-${q.id}`;
+        input.className = "flex-grow p-4 bg-slate-50 border border-slate-200 rounded-l-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-base font-bold text-slate-800";
+        input.placeholder = "Type your answer here...";
+        
+        if (existingAns !== undefined) {
+          input.value = existingAns;
+          input.disabled = true;
+          input.className += " bg-slate-100 text-slate-600 cursor-not-allowed";
+        }
+
+        const verifyBtn = document.createElement('button');
+        verifyBtn.type = "button";
+        verifyBtn.className = "px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-r-xl transition flex items-center space-x-1";
+        verifyBtn.innerHTML = `<span>Verify</span>`;
+        
+        if (existingAns !== undefined) {
+          verifyBtn.disabled = true;
+          verifyBtn.className = "px-6 bg-slate-300 text-slate-500 font-bold rounded-r-xl cursor-not-allowed";
+        } else {
+          verifyBtn.onclick = () => {
+            const rawVal = document.getElementById(`fib-input-${q.id}`).value.trim().toLowerCase();
+            if (!rawVal) {
+              showFeedbackToast("Answer cannot be blank.", "error");
+              return;
+            }
+            submitAnswer(q.id, rawVal);
+          };
+        }
+
+        inputGroup.appendChild(input);
+        inputGroup.appendChild(verifyBtn);
+        wrapper.appendChild(inputGroup);
+        container.appendChild(wrapper);
+
+        // Render response if already submitted
+        if (existingAns !== undefined) {
+          const isCorrect = (existingAns.toLowerCase() === q.correctAnswer.toLowerCase());
+          
+          const badge = document.createElement('div');
+          badge.className = isCorrect 
+            ? "p-3 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-xl text-xs font-semibold flex items-center space-x-2"
+            : "p-3 bg-rose-50 border border-rose-300 text-rose-800 rounded-xl text-xs font-semibold flex items-center space-x-2";
+          
+          badge.innerHTML = isCorrect 
+            ? `<i class="fa-solid fa-circle-check text-emerald-600"></i> <span>Correct! Your entry of "${existingAns}" matches the answer sheet.</span>`
+            : `<i class="fa-solid fa-circle-xmark text-rose-600"></i> <span>Incorrect. Your entry: "${existingAns}". Correct Answer: "${q.correctAnswer}".</span>`;
+          
+          wrapper.appendChild(badge);
+          revealFeedback(q, isCorrect);
+        }
+      }
+    }
+
+    // Process and save answers
+    function submitAnswer(qId, selectedVal) {
+      answersState[qId] = selectedVal;
+      updateNavigationStats();
+      
+      const q = quizData.find(item => item.id === qId);
+      let isCorrect = false;
+
+      if (q.type === 'fib') {
+        isCorrect = (selectedVal.trim().toLowerCase() === q.correctAnswer.toLowerCase());
+      } else {
+        isCorrect = (selectedVal === q.correctAnswer);
+      }
+
+      // Re-render UI block for immediate lock/style
+      renderAnswerInterface(q);
+      renderQuestionGrid();
+
+      // Sound notification & spoken feedback
+      if (isCorrect) {
+        playBeep(600, 0.1);
+        speakText("Correct answer. Well done.");
+      } else {
+        playBeep(250, 0.15);
+        speakText(`Incorrect response. The correct answer is ${q.correctAnswer}. Let's read the explanation.`);
+      }
+    }
+
+    // Explanations Card management
+    function revealFeedback(q, isCorrect) {
+      const card = document.getElementById('feedbackCard');
+      const icon = document.getElementById('feedbackIcon');
+      const title = document.getElementById('feedbackTitle');
+      const enExp = document.getElementById('explanationEn');
+      const amExp = document.getElementById('explanationAm');
+
+      card.classList.remove('hidden');
+      
+      if (isCorrect) {
+        card.className = "mb-6 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 animate-fade-in";
+        icon.className = "p-2 rounded-lg bg-emerald-500 text-white";
+        icon.innerHTML = `<i class="fa-solid fa-circle-check text-lg"></i>`;
+        title.className = "font-bold text-sm text-emerald-900";
+        title.textContent = "Correct! High-yield Assessment Analysis";
+      } else {
+        card.className = "mb-6 rounded-xl border border-rose-200 bg-rose-50/40 p-4 animate-fade-in";
+        icon.className = "p-2 rounded-lg bg-rose-500 text-white";
+        icon.innerHTML = `<i class="fa-solid fa-circle-xmark text-lg"></i>`;
+        title.className = "font-bold text-sm text-rose-900";
+        title.textContent = "Review: Diagnostic Assessment Analysis";
+      }
+
+      enExp.textContent = q.explanationEn;
+      amExp.textContent = q.explanationAm;
+    }
+
+    function hideFeedbackCard() {
+      document.getElementById('feedbackCard').classList.add('hidden');
+    }
+
+    // Audio Narrations
+    function readCurrentQuestion() {
+      const q = quizData[currentIdx];
+      let narration = `Question ${q.id}. From ${q.part}. ${q.questionText}.`;
+      
+      if (q.type === 'mc' || q.type === 'matching') {
+        narration += " Choose from the following options: ";
+        q.options.forEach(opt => {
+          const val = opt.val || opt;
+          narration += ` Option ${opt.key || val.substring(0,1)}: ${val}. `;
+        });
+      } else if (q.type === 'tf') {
+        narration += " Select true or false.";
+      }
+      
+      speakText(narration);
+    }
+
+    function readExplanation() {
+      const q = quizData[currentIdx];
+      const narration = `Detailed Review explanation. ${q.explanationEn}.`;
+      speakText(narration);
+    }
+
+    function testBritishVoice() {
+      speakText("Hello there! This is your dedicated mathematics instructor speaking in a golden British accent. Good luck on your assessment.");
+    }
+
+    // Navigations
+    function navigatePrev() {
+      if (currentIdx > 0) {
+        loadQuestion(currentIdx - 1);
+      }
+    }
+
+    function navigateNext(isSkip = false) {
+      const currentQ = quizData[currentIdx];
+      
+      // Auto-validate active item
+      if (!isSkip && answersState[currentQ.id] === undefined) {
+        showFeedbackToast("Please select an answer or use 'Skip' to advance.", "warning");
+        return;
+      }
+
+      if (currentIdx < quizData.length - 1) {
+        loadQuestion(currentIdx + 1);
+      }
+    }
+
+    function jumpToQuestion(index) {
+      loadQuestion(index);
+    }
+
+    // Submit workflow
+    function confirmEndExam() {
+      const total = quizData.length;
+      const answered = Object.keys(answersState).length;
+      const unans = total - answered;
+
+      let msg = `You have completed ${answered} out of ${total} items. `;
+      if (unans > 0) {
+        msg += `You are leaving ${unans} questions unanswered. `;
+      }
+      msg += "Are you absolutely ready to submit your exam?";
+
+      const modalConfirm = confirm(msg);
+      if (modalConfirm) {
+        endExam();
+      }
+    }
+
+    function endExam(auto = false) {
+      if (timerInterval) clearInterval(timerInterval);
+      stopSpeech();
+
+      // Grade calculations
+      let correctCount = 0;
+      quizData.forEach(q => {
+        const studentAns = answersState[q.id];
+        if (studentAns !== undefined) {
+          if (q.type === 'fib') {
+            if (studentAns.trim().toLowerCase() === q.correctAnswer.toLowerCase()) correctCount++;
+          } else {
+            if (studentAns === q.correctAnswer) correctCount++;
+          }
+        }
+      });
+
+      const totalItems = quizData.length;
+      const finalPercentage = Math.round((correctCount / totalItems) * 100);
+      
+      // Compute time expended
+      const secondsExpended = totalExamDurationSeconds - timeRemainingSeconds;
+      const mins = Math.floor(secondsExpended / 60);
+      const secs = secondsExpended % 60;
+      const timeStr = `${mins}m ${secs}s`;
+
+      // Grade Letters & status
+      let letter = "F";
+      let status = "Needs Remediation";
+      let statusColor = "text-rose-600";
+      
+      if (finalPercentage >= 90) {
+        letter = "A+";
+        status = "Excellent - Outstanding Proficiency";
+      } else if (finalPercentage >= 80) {
+        letter = "A";
+        status = "Very Good - Highly Competent";
+      } else if (finalPercentage >= 70) {
+        letter = "B";
+        status = "Good - Satisfactory Progress";
+      } else if (finalPercentage >= 50) {
+        letter = "C";
+        status = "Satisfactory Pass";
+      }
+
+      // Populate results UI
+      document.getElementById('resScore').textContent = `${correctCount}/${totalItems}`;
+      document.getElementById('resPct').textContent = `${finalPercentage}%`;
+      document.getElementById('resAccuracy').textContent = `${finalPercentage}%`;
+      document.getElementById('resTime').textContent = timeStr;
+      document.getElementById('resStatus').textContent = finalPercentage >= 50 ? "Passed" : "Failed";
+      document.getElementById('resGradeLetter').textContent = letter;
+
+      // Swap screens
+      document.getElementById('assessmentScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+
+      // Save Student record locally
+      const name = document.getElementById('studentName').value;
+      const sId = document.getElementById('studentId').value;
+      saveStudentRecord(name, sId, correctCount, finalPercentage, timeStr);
+
+      // Speak Results
+      speakText(`Congratulations ${name}. You have finished the comprehensive assessment. Your final score is ${correctCount} out of 40. That is ${finalPercentage} percent, earning a grade of ${letter}.`);
+    }
+
+    // Mail to implementation for teachers email: mesayferedegn2@gmail.com
+    function sendReportEmail() {
+      const name = document.getElementById('studentName').value;
+      const sId = document.getElementById('studentId').value;
+      const scoreText = document.getElementById('resScore').textContent;
+      const pct = document.getElementById('resPct').textContent;
+      const timeSpent = document.getElementById('resTime').textContent;
+      const status = document.getElementById('resStatus').textContent;
+      const letter = document.getElementById('resGradeLetter').textContent;
+
+      const recipient = "mesayferedegn2@gmail.com";
+      const subject = encodeURIComponent(`MATH ASSESSMENT REPORT - ${name} (${sId})`);
+      
+      let bodyText = `GRADE 9 MATHEMATICS COMPREHENSIVE ASSESSMENT REPORT\n`;
+      bodyText += `====================================================\n\n`;
+      bodyText += `STUDENT IDENTIFICATION:\n`;
+      bodyText += `-----------------------\n`;
+      bodyText += `Full Name: ${name}\n`;
+      bodyText += `Student ID Number: ${sId}\n\n`;
+      bodyText += `PERFORMANCE DIAGNOSTICS:\n`;
+      bodyText += `------------------------\n`;
+      bodyText += `Final Score: ${scoreText} Correct\n`;
+      bodyText += `Percentage: ${pct}\n`;
+      bodyText += `Time Expended: ${timeSpent}\n`;
+      bodyText += `Status: ${status}\n`;
+      bodyText += `Grade Letter Awarded: ${letter}\n\n`;
+      bodyText += `====================================================\n`;
+      bodyText += `Certified mathematically true and processed on ${new Date().toLocaleString()}.\n`;
+      
+      const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+      
+      // Trigger native email client safely without alerts
+      window.location.href = mailtoUrl;
+    }
+
+    // Simulated Teacher Database (In-Memory with LocalStorage fallback)
+    function saveStudentRecord(name, sId, correct, percentage, timeSpent) {
+      let records = [];
+      try {
+        const stored = localStorage.getItem('g9_math_records');
+        if (stored) records = JSON.parse(stored);
+      } catch (e) {
+        records = [];
+      }
+
+      records.push({
+        name,
+        id: sId,
+        date: new Date().toLocaleDateString(),
+        timeSpent,
+        correct,
+        percentage
+      });
+
+      try {
+        localStorage.setItem('g9_math_records', JSON.stringify(records));
+      } catch(e) {}
+      
+      loadHistoricalRecords();
+    }
+
+    function loadHistoricalRecords() {
+      let records = [];
+      try {
+        const stored = localStorage.getItem('g9_math_records');
+        if (stored) records = JSON.parse(stored);
+      } catch(e) {}
+
+      // Update Dashboard KPIs
+      document.getElementById('dashTotalStudents').textContent = records.length;
+      
+      if (records.length > 0) {
+        const sum = records.reduce((acc, r) => acc + r.percentage, 0);
+        const avg = (sum / records.length).toFixed(1);
+        document.getElementById('dashClassAvg').textContent = `${avg}%`;
+
+        const maxCorrect = Math.max(...records.map(r => r.correct));
+        document.getElementById('dashClassHigh').textContent = `${maxCorrect}/40`;
+      } else {
+        document.getElementById('dashClassAvg').textContent = "0.0%";
+        document.getElementById('dashClassHigh').textContent = "0/40";
+      }
+
+      // Populate records list UI
+      const tbody = document.getElementById('studentRecordsTable');
+      tbody.innerHTML = '';
+
+      if (records.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">No student attempts recorded on this system yet.</td></tr>`;
+        return;
+      }
+
+      records.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 border-b border-slate-100";
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-semibold text-slate-800">${r.name}</td>
+          <td class="px-4 py-3 text-slate-500">${r.id}</td>
+          <td class="px-4 py-3 text-slate-400">${r.date}</td>
+          <td class="px-4 py-3 text-slate-500">${r.timeSpent}</td>
+          <td class="px-4 py-3 text-right font-bold text-slate-700">${r.correct}/40</td>
+          <td class="px-4 py-3 text-right font-black ${r.percentage >= 50 ? 'text-emerald-600':'text-rose-500'}">${r.percentage}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function clearAllData() {
+      const verify = confirm("Are you sure you want to permanently clear all diagnostics data?");
+      if (verify) {
+        try {
+          localStorage.removeItem('g9_math_records');
+        } catch(e) {}
+        loadHistoricalRecords();
+        showFeedbackToast("Database successfully cleared.", "success");
+      }
+    }
+
+    // Toggle diagnostics overlay
+    function toggleTeacherDashboard() {
+      document.getElementById('registrationScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('teacherDashboard').classList.remove('hidden');
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById('teacherDashboard').classList.add('hidden');
+      
+      // Return to appropriate stage
+      const name = document.getElementById('studentName').value;
+      if (name && answersState[40] !== undefined) {
+        document.getElementById('resultsScreen').classList.remove('hidden');
+      } else {
+        document.getElementById('registrationScreen').classList.remove('hidden');
+      }
+    }
+
+    // Synthesis Audio utilities (Beeps)
+    let audioCtx = null;
+    function playBeep(freq, duration) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // Custom non-blocking visual feedback toaster
+    function showFeedbackToast(msg, type = "success") {
+      let toaster = document.getElementById('customToast');
+      if (!toaster) {
+        toaster = document.createElement('div');
+        toaster.id = "customToast";
+        toaster.className = "fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white font-semibold flex items-center space-x-2 text-xs transition duration-300 transform translate-y-10 opacity-0";
+        document.body.appendChild(toaster);
+      }
+
+      if (type === "success") {
+        toaster.className = "fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white font-semibold flex items-center space-x-2 text-xs bg-emerald-600 transition duration-300";
+        toaster.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${msg}</span>`;
+      } else if (type === "error") {
+        toaster.className = "fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white font-semibold flex items-center space-x-2 text-xs bg-rose-600 transition duration-300";
+        toaster.innerHTML = `<i class="fa-solid fa-circle-exmark"></i> <span>${msg}</span>`;
+      } else {
+        toaster.className = "fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white font-semibold flex items-center space-x-2 text-xs bg-amber-500 transition duration-300";
+        toaster.innerHTML = `<i class="fa-solid fa-circle-info"></i> <span>${msg}</span>`;
+      }
+
+      // Show
+      setTimeout(() => {
+        toaster.classList.remove('translate-y-10', 'opacity-0');
+      }, 50);
+
+      // Auto-hide
+      setTimeout(() => {
+        toaster.classList.add('translate-y-10', 'opacity-0');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
